@@ -1,0 +1,24 @@
+pkgname=daras-apk
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Declarative system synchronization for Daras'
+arch=(any)
+url='https://github.com/beamyyl/daras'
+license=('GPL-3.0-only')
+depends=(bash pacman coreutils diffutils gawk glibc grep sed shadow tzdata)
+optdepends=('sudo: elevate automatically when run as a regular user'
+            'grub: regenerate boot configuration'
+            'openrc: manage OpenRC services'
+            'dinit: manage dinit services')
+install=daras-apk.install
+source=(apk NEWS)
+sha256sums=('c6ac198ff3b4cd61d97876a77c310adb42b2a75b87c7330c35db4c8b96bae867' 'c86011b04b39379a4f211630aa8a0008094d347c65439d9c9983c5f32cdeaa32')
+
+check() {
+    bash -n apk
+}
+
+package() {
+    install -Dm755 apk "$pkgdir/usr/bin/apk"
+    install -Dm644 NEWS "$pkgdir/usr/share/doc/daras-apk/NEWS"
+}

@@ -1,0 +1,22 @@
+post_upgrade() {
+    local line version previous='' show=0
+    while IFS= read -r line; do
+        version=${line%% *}
+        if [ "$version" != "$previous" ]; then
+            previous=$version
+            show=0
+            if [ "$(vercmp "$version" "$2")" -gt 0 ] &&
+               [ "$(vercmp "$version" "$1")" -le 0 ]; then
+                show=1
+                printf '==> daras-apk %s\n' "$version"
+            fi
+        fi
+        if [ "$show" = 1 ]; then
+            if [ "$line" = "$version" ]; then
+                printf '\n'
+            else
+                printf '    %s\n' "${line#* }"
+            fi
+        fi
+    done < /usr/share/doc/daras-apk/NEWS
+}

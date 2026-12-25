@@ -1,0 +1,19 @@
+pkgname=daras-base
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Base distribution files for Daras Linux'
+arch=(any)
+url='https://github.com/beamyyl/Daras'
+license=('GPL-3.0-only')
+depends=(filesystem)
+install=daras-base.install
+source=(os-release lsb-release issue)
+sha256sums=('fd52129b2fa6f3908a183994de21b84d3a8f917f7da636dd31db0d80eb1660bf'
+            'b4ca770ca8bd07d72a95d0d8aaed57fb3048d551fc77f429a538e5852f14c9e2'
+            '4153ee0cde2842759421ef59fd89713cd47707fe2667ad666113251c3b0e71ea')
+
+package() {
+    install -Dm644 os-release "$pkgdir/usr/share/daras/os-release"
+    install -Dm644 lsb-release "$pkgdir/usr/share/daras/lsb-release"
+    install -Dm644 issue "$pkgdir/usr/share/daras/issue"
+}

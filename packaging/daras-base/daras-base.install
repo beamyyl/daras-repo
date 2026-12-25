@@ -1,0 +1,11 @@
+post_install() {
+    rm -f /etc/os-release
+    cat /usr/share/daras/os-release > /etc/os-release
+    cat /usr/share/daras/os-release > /usr/lib/os-release
+    cat /usr/share/daras/lsb-release > /etc/lsb-release
+    cat /usr/share/daras/issue > /etc/issue
+}
+
+post_upgrade() {
+    post_install
+}

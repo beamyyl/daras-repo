@@ -1,7 +1,0 @@
-NAME="Daras Linux"
-PRETTY_NAME="Daras Linux"
-ID=daras
-ID_LIKE="artix arch"
-BUILD_ID=rolling
-HOME_URL="https://github.com/beamyyl/daras"
-BUG_REPORT_URL="https://github.com/beamyyl/daras/issues"

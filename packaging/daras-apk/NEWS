@@ -7,3 +7,4 @@
 1.0.0-5 Updated desc
 1.0.1-1 Updated some prompts; This is the first stable release of apk.
 1.0.1-2 Tiny change
+1.0.2-1 Fixed a bug where `.config` was made by root instead of the user

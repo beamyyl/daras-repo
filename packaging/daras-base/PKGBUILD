@@ -1,5 +1,5 @@
 pkgname=daras-base
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc='Base distribution files for Daras Linux'
 arch=(any)
@@ -20,8 +20,7 @@ package() {
     install -Dm644 os-release "$pkgdir/usr/share/daras/os-release"
     install -Dm644 lsb-release "$pkgdir/usr/share/daras/lsb-release"
     install -Dm644 issue "$pkgdir/usr/share/daras/issue"
-    install -Dm644 daras.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/daras.svg"
-    install -Dm644 daras.svg "$pkgdir/usr/share/pixmaps/daras.svg"
+    install -Dm644 daras.svg "$pkgdir/usr/share/daras/daras.svg"
     install -Dm644 daras.png "$pkgdir/usr/share/pixmaps/daras.png"
     install -Dm755 grub-branding.sh "$pkgdir/usr/share/daras/grub-branding.sh"
     install -Dm644 daras-grub.hook "$pkgdir/usr/share/libalpm/hooks/daras-grub.hook"

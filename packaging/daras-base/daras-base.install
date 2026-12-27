@@ -5,6 +5,9 @@ post_install() {
     cat /usr/share/daras/lsb-release > /etc/lsb-release
     cat /usr/share/daras/issue > /etc/issue
 
+    install -Dm644 -T /usr/share/daras/daras.svg /usr/share/icons/hicolor/scalable/apps/daras.svg || return 1
+    install -Dm644 -T /usr/share/daras/daras.svg /usr/share/pixmaps/daras.svg || return 1
+
     rm -f /usr/share/pixmaps/artixlinux-logo.svg \
         /usr/share/pixmaps/artixlinux-logo.png \
         /usr/share/pixmaps/artixlinux-logo-text-dark.svg \

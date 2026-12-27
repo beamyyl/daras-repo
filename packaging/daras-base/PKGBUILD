@@ -1,5 +1,5 @@
 pkgname=daras-base
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc='Base distribution files for Daras Linux'
 arch=(any)
@@ -7,13 +7,22 @@ url='https://github.com/beamyyl/Daras'
 license=('GPL-3.0-only')
 depends=(filesystem)
 install=daras-base.install
-source=(os-release lsb-release issue)
+source=(os-release lsb-release issue daras.svg daras.png grub-branding.sh daras-grub.hook)
 sha256sums=('fd52129b2fa6f3908a183994de21b84d3a8f917f7da636dd31db0d80eb1660bf'
             'b4ca770ca8bd07d72a95d0d8aaed57fb3048d551fc77f429a538e5852f14c9e2'
-            '4153ee0cde2842759421ef59fd89713cd47707fe2667ad666113251c3b0e71ea')
+            '4153ee0cde2842759421ef59fd89713cd47707fe2667ad666113251c3b0e71ea'
+            'aa8a32c4c2ea56d70986c84793e1f70c4509c858013e481c4dd09f2aa30d1aa7'
+            '7d33e9e5d3868fbfd51b2e808b6ae00b4e921df15295e730d1d41b8f6acf7bd8'
+            '1c781a1997b8b59627561090fd8ba04ed74827582bc2bcab33bb72d1ef7d19b6'
+            '92e9d790b0fc3c819547b2f0a3a5e0e3339b6f38e17a4c39b752ef0665d0dd50')
 
 package() {
     install -Dm644 os-release "$pkgdir/usr/share/daras/os-release"
     install -Dm644 lsb-release "$pkgdir/usr/share/daras/lsb-release"
     install -Dm644 issue "$pkgdir/usr/share/daras/issue"
+    install -Dm644 daras.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/daras.svg"
+    install -Dm644 daras.svg "$pkgdir/usr/share/pixmaps/daras.svg"
+    install -Dm644 daras.png "$pkgdir/usr/share/pixmaps/daras.png"
+    install -Dm755 grub-branding.sh "$pkgdir/usr/share/daras/grub-branding.sh"
+    install -Dm644 daras-grub.hook "$pkgdir/usr/share/libalpm/hooks/daras-grub.hook"
 }

@@ -4,6 +4,15 @@ post_install() {
     cat /usr/share/daras/os-release > /usr/lib/os-release
     cat /usr/share/daras/lsb-release > /etc/lsb-release
     cat /usr/share/daras/issue > /etc/issue
+
+    rm -f /usr/share/pixmaps/artixlinux-logo.svg \
+        /usr/share/pixmaps/artixlinux-logo.png \
+        /usr/share/pixmaps/artixlinux-logo-text-dark.svg \
+        /usr/share/pixmaps/artixlinux-logo-text.svg
+    ln -s /usr/share/pixmaps/daras.svg /usr/share/pixmaps/artixlinux-logo.svg
+    ln -s /usr/share/pixmaps/daras.png /usr/share/pixmaps/artixlinux-logo.png
+
+    /usr/share/daras/grub-branding.sh
 }
 
 post_upgrade() {

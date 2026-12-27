@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = grub
+
+[Action]
+Description = Applying Daras GRUB branding...
+When = PostTransaction
+Exec = /usr/share/daras/grub-branding.sh

@@ -1,0 +1,18 @@
+pkgname=dell-thrower
+pkgver=1.0
+pkgrel=1
+pkgdesc='A Qt game about throwing Dells and upgrading your throw power'
+arch=('x86_64')
+depends=('glibc' 'libgcc' 'libstdc++' 'libglvnd' 'qt6-base>=6.8' 'qt6-multimedia')
+options=('!debug' '!strip')
+source=('dell-thrower-1.0.tar.gz')
+sha256sums=('a85b42f1846a0327f8df543ce0fd4572c7fc06965051f49eeb193ecd284ffdf6')
+
+package() {
+    install -Dm755 usr/bin/dell-thrower "$pkgdir/usr/bin/dell-thrower"
+    install -Dm644 usr/share/dell-thrower/{1,2}.wav -t "$pkgdir/usr/share/dell-thrower"
+    install -Dm644 usr/share/pixmaps/dell-thrower.png "$pkgdir/usr/share/pixmaps/dell-thrower.png"
+    install -Dm644 usr/share/applications/dellthrower.desktop "$pkgdir/usr/share/applications/dellthrower.desktop"
+    sed -i -e 's/^Categories=.*/Categories=Game;/' -e '/^MimeType=/d' -e '/^Path=$/d' \
+        "$pkgdir/usr/share/applications/dellthrower.desktop"
+}

@@ -1,0 +1,27 @@
+# Upstream snapshot 02f12bf410ba697c658ddba9281a0a3b9a28c07a
+pkgname=remenos
+pkgver=20261024
+pkgrel=1
+pkgdesc='Terminal memory game with spoken sequences and sound effects'
+arch=('any')
+url='https://github.com/gretagen/remenos'
+license=('LicenseRef-Remenos')
+depends=('bash' 'coreutils' 'figlet' 'gawk' 'ncurses' 'libpulse' 'espeak-ng')
+source=("remenos-$pkgver.tar.gz" 'daras.patch')
+sha256sums=('a30848b3abf692128c0a4527070b2ac40358fd8b6df03b699a05dfefdd899484'
+            '60c5a64c1ccdbc2a1190cadb63263a7f06efa7c5ce7dfe4400dc3a94e47b7fd5')
+
+prepare() {
+    patch -d remenos -Np1 < daras.patch
+}
+
+check() {
+    bash -n remenos/game.sh
+}
+
+package() {
+    cd remenos
+    install -Dm755 game.sh "$pkgdir/usr/bin/remenos"
+    install -Dm644 sfx/*.wav -t "$pkgdir/usr/share/remenos/sfx"
+    install -Dm644 read-me.txt "$pkgdir/usr/share/licenses/remenos/read-me.txt"
+}

@@ -1,0 +1,49 @@
+--- a/game.sh
++++ b/game.sh
+@@ -3,11 +3,14 @@
+ # REMENOS SOURCE CODE
+ # THIS IS WHAT MAKES THE ENTIRE GAME EVEN POSSIBLE
+ 
+-BEST_SCORE_FILE="$HOME/remenos/best-score"
++state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/remenos"
++mkdir -p -- "$state_dir" || exit 1
++BEST_SCORE_FILE="$state_dir/best-score"
+ 
+ # Load best score
+ if [[ -f "$BEST_SCORE_FILE" ]]; then
+     BEST_SCORE=$(cat "$BEST_SCORE_FILE")
++    [[ $BEST_SCORE =~ ^(0|[1-9][0-9]*)$ ]] || BEST_SCORE=0
+ else
+     BEST_SCORE=0
+ fi
+@@ -56,7 +59,7 @@
+     echo "2) Numbers only"
+     echo "3) Letters only"
+     echo "4) Symbols only"
+-    echo "5) Hardcore: ruthless , shuts down computer on failure"
++    echo "5) Hardcore: speed doubles each round until the limit"
+     echo
+     read -p "Enter choice [1-5]: " mode_choice
+ 
+@@ -79,7 +82,7 @@
+ 
+ play_sound() {
+     local char="$1"
+-    local path="$HOME/remenos/sfx"
++    local path="/usr/share/remenos/sfx"
+ 
+     if [[ "$char" =~ [0-9] ]]; then
+         paplay "$path/number.wav" &
+@@ -214,12 +217,6 @@
+         echo "New best score!"
+     fi
+ 
+-    # Hardcore mode: shuts down computer on game over
+-    if [[ "$MODE" == "hardcore" ]]; then
+-        sleep 1
+-        systemctl poweroff
+-    fi
+-
+     sleep 1
+     return
+ fi
